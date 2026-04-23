@@ -1,1201 +1,985 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#4a7c59" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Gusanos de Seda" />
-  <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="icon-192.png" />
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <meta name="theme-color" content="#3a6b48"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="Gusanos 🐛"/>
+  <link rel="manifest" href="manifest.json"/>
   <title>Gusanos de Seda 🐛</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Lora:ital,wght@0,600;1,400&display=swap" rel="stylesheet"/>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --g1:#1e3d2a; --g2:#3a6b48; --g3:#5c9470; --g4:#a8ccb4; --g5:#d4e9db; --g6:#eef5f0;
+  --cream:#f7f2ea; --cream2:#ede6d8; --cream3:#dfd5c3;
+  --gold:#b8841e; --gold2:#d4a832; --gold3:#f0cc72; --gold4:#faf0d0;
+  --red:#b83232; --red2:#e05050; --red3:#fdeaea;
+  --amber:#c06820; --amber2:#e08840; --amber3:#fde8d0;
+  --text1:#1a150e; --text2:#4a3f30; --text3:#8a7a68; --white:#fffdf8;
+  --nav:68px; --sb:env(safe-area-inset-bottom,0px); --st:env(safe-area-inset-top,0px);
+  --r1:10px; --r2:16px; --r3:24px;
+  --s1:0 2px 8px rgba(26,21,14,.07); --s2:0 6px 24px rgba(26,21,14,.12); --s3:0 12px 48px rgba(26,21,14,.18);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--cream);color:var(--text1);overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+input,textarea,select{font-family:inherit}
 
-  <style>
-    :root {
-      --green-deep:   #2d5a3d;
-      --green-main:   #4a7c59;
-      --green-light:  #7aab8a;
-      --green-pale:   #c8dece;
-      --cream:        #f5f0e8;
-      --cream-dark:   #ede5d5;
-      --gold:         #c9922a;
-      --gold-light:   #e8bf72;
-      --gold-pale:    #f5e4c0;
-      --brown:        #7a5c3a;
-      --text-dark:    #2a2018;
-      --text-mid:     #5a4e3c;
-      --text-light:   #8a7d6a;
-      --white:        #fffef9;
-      --red:          #c0392b;
-      --red-pale:     #fdecea;
-      --nav-h:        68px;
-      --safe-bottom:  env(safe-area-inset-bottom, 0px);
-      --safe-top:     env(safe-area-inset-top, 0px);
-      --radius-sm:    8px;
-      --radius-md:    14px;
-      --radius-lg:    22px;
-      --shadow-sm:    0 2px 8px rgba(42,32,24,.08);
-      --shadow-md:    0 4px 20px rgba(42,32,24,.13);
-      --shadow-lg:    0 10px 40px rgba(42,32,24,.18);
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; }
-    body {
-      font-family: 'DM Sans', system-ui, sans-serif;
-      background: var(--cream);
-      color: var(--text-dark);
-      overflow: hidden;
-    }
-    button { font-family: inherit; cursor: pointer; border: none; background: none; }
-    input, textarea, select { font-family: inherit; }
+/* ── APP SHELL ── */
+#app{display:flex;flex-direction:column;height:100dvh;padding-top:var(--st)}
 
-    /* ── Layout ── */
-    #app {
-      display: flex;
-      flex-direction: column;
-      height: 100dvh;
-      padding-top: var(--safe-top);
-    }
-    .header {
-      background: var(--green-deep);
-      color: var(--cream);
-      padding: 14px 18px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-shrink: 0;
-    }
-    .header-title {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.3rem;
-      font-style: italic;
-      letter-spacing: .01em;
-    }
-    .header-subtitle {
-      font-size: .7rem;
-      color: var(--green-pale);
-      margin-top: 1px;
-      font-weight: 300;
-    }
-    .header-right { display: flex; align-items: center; gap: 8px; }
-    .worm-pill {
-      background: var(--gold);
-      color: var(--white);
-      font-size: .78rem;
-      font-weight: 600;
-      padding: 5px 11px;
-      border-radius: 99px;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      cursor: pointer;
-      transition: background .2s;
-    }
-    .worm-pill:active { background: var(--brown); }
-    .guide-btn {
-      background: rgba(255,255,255,.15);
-      color: var(--cream);
-      border-radius: var(--radius-sm);
-      padding: 6px 10px;
-      font-size: .8rem;
-      font-weight: 500;
-    }
-    .guide-btn:active { background: rgba(255,255,255,.25); }
+/* ── HEADER ── */
+.hdr{
+  background:linear-gradient(160deg,var(--g1) 0%,var(--g2) 100%);
+  color:var(--cream);padding:13px 16px 11px;
+  display:flex;align-items:center;justify-content:space-between;flex-shrink:0;
+  box-shadow:0 2px 12px rgba(26,21,14,.2);
+}
+.hdr-left h1{font-family:'Lora',serif;font-style:italic;font-size:1.25rem;line-height:1.1}
+.hdr-left p{font-size:.68rem;color:var(--g4);margin-top:2px;font-weight:300}
+.hdr-right{display:flex;gap:7px;align-items:center}
+.pill{
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);
+  color:var(--cream);border-radius:99px;padding:5px 11px;font-size:.76rem;font-weight:600;
+  display:flex;align-items:center;gap:5px;cursor:pointer;transition:background .18s;
+}
+.pill:active{background:rgba(255,255,255,.25)}
+.pill.gold{background:var(--gold);border-color:var(--gold2)}
+.pill.red{background:var(--red);border-color:var(--red2)}
 
-    .page-content {
-      flex: 1;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      padding-bottom: calc(var(--nav-h) + var(--safe-bottom) + 12px);
-    }
+/* ── NAV ── */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;
+  height:calc(var(--nav) + var(--sb));
+  background:var(--white);border-top:1.5px solid var(--cream2);
+  display:flex;padding-bottom:var(--sb);
+  box-shadow:0 -3px 20px rgba(26,21,14,.09);z-index:100;
+}
+.nb{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:3px;color:var(--text3);
+  font-size:.68rem;font-weight:500;padding-top:6px;transition:color .18s;
+}
+.nb.on{color:var(--g2)}
+.nb .ni{font-size:1.4rem;line-height:1;transition:transform .18s}
+.nb.on .ni{transform:scale(1.12)}
 
-    /* ── Bottom Nav ── */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      height: calc(var(--nav-h) + var(--safe-bottom));
-      background: var(--white);
-      border-top: 1.5px solid var(--cream-dark);
-      display: flex;
-      padding-bottom: var(--safe-bottom);
-      box-shadow: 0 -4px 24px rgba(42,32,24,.1);
-      z-index: 100;
-    }
-    .nav-btn {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      color: var(--text-light);
-      font-size: .7rem;
-      font-weight: 500;
-      padding-top: 8px;
-      transition: color .2s;
-    }
-    .nav-btn.active { color: var(--green-main); }
-    .nav-icon { font-size: 1.45rem; line-height: 1; }
-    .nav-btn.active .nav-icon { transform: scale(1.1); }
+/* ── SCROLL CONTENT ── */
+.pages{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(var(--nav) + var(--sb) + 8px)}
+.page{display:none}.page.on{display:block}
 
-    /* ── Cards ── */
-    .card {
-      background: var(--white);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
-      padding: 16px 16px;
-      margin: 10px 13px 0;
-    }
-    .card-title {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: .98rem;
-      color: var(--green-deep);
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
+/* ── CARDS ── */
+.card{background:var(--white);border-radius:var(--r3);box-shadow:var(--s1);padding:16px;margin:10px 13px 0}
+.ctitle{font-family:'Lora',serif;font-size:.95rem;color:var(--g1);margin-bottom:12px;display:flex;align-items:center;gap:6px}
 
-    /* ── Phase Hero ── */
-    .phase-hero {
-      background: linear-gradient(135deg, var(--green-deep) 0%, var(--green-main) 100%);
-      border-radius: var(--radius-lg);
-      margin: 13px 13px 0;
-      padding: 20px 18px 16px;
-      color: var(--cream);
-      position: relative;
-      overflow: hidden;
-    }
-    .phase-hero::before {
-      content: '';
-      position: absolute;
-      right: -24px; top: -36px;
-      width: 130px; height: 130px;
-      border-radius: 50%;
-      background: rgba(255,255,255,.05);
-      pointer-events: none;
-    }
-    .phase-label {
-      font-size: .7rem;
-      font-weight: 600;
-      letter-spacing: .09em;
-      text-transform: uppercase;
-      color: var(--green-pale);
-      margin-bottom: 6px;
-    }
-    .phase-row { display: flex; align-items: center; justify-content: space-between; }
-    .phase-name {
-      font-family: 'Playfair Display', Georgia, serif;
-      font-size: 1.9rem;
-      font-weight: 600;
-      line-height: 1.1;
-    }
-    .phase-emoji { font-size: 2.8rem; line-height: 1; }
-    .phase-days-info {
-      font-size: .8rem;
-      color: var(--green-pale);
-      margin-top: 8px;
-    }
-    .phase-days-info span { color: var(--gold-light); font-weight: 600; }
+/* ── PHASE HERO ── */
+.phase-hero{
+  margin:12px 13px 0;border-radius:var(--r3);
+  background:linear-gradient(135deg,var(--g1) 0%,var(--g2) 60%,var(--g3) 100%);
+  padding:20px 18px 16px;color:var(--cream);position:relative;overflow:hidden;
+}
+.phase-hero::after{
+  content:'';position:absolute;right:-30px;top:-40px;
+  width:150px;height:150px;border-radius:50%;
+  background:rgba(255,255,255,.04);pointer-events:none;
+}
+.ph-label{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--g4);margin-bottom:5px}
+.ph-row{display:flex;align-items:center;justify-content:space-between}
+.ph-name{font-family:'Lora',serif;font-size:1.8rem;font-weight:600;line-height:1.05}
+.ph-emoji{font-size:3rem;line-height:1}
+.ph-meta{font-size:.78rem;color:var(--g4);margin-top:8px;line-height:1.5}
+.ph-meta b{color:var(--gold3);font-weight:600}
 
-    /* ── Progress ── */
-    .progress-wrap {
-      background: var(--white);
-      border-radius: var(--radius-lg);
-      padding: 14px 15px;
-      margin: 10px 13px 0;
-      box-shadow: var(--shadow-sm);
-    }
-    .progress-label {
-      font-size: .68rem;
-      font-weight: 600;
-      color: var(--text-light);
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      margin-bottom: 11px;
-    }
-    .phase-steps {
-      display: flex;
-      align-items: center;
-      gap: 2px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-    .phase-steps::-webkit-scrollbar { display: none; }
-    .phase-step {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      min-width: 36px;
-      flex-shrink: 0;
-    }
-    .step-dot {
-      width: 30px; height: 30px;
-      border-radius: 50%;
-      background: var(--cream-dark);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: .9rem;
-      transition: all .3s;
-    }
-    .phase-step.done .step-dot { background: var(--green-light); }
-    .phase-step.current .step-dot {
-      background: var(--gold);
-      box-shadow: 0 0 0 3px var(--gold-pale);
-      transform: scale(1.18);
-    }
-    .step-name {
-      font-size: .56rem;
-      font-weight: 500;
-      color: var(--text-light);
-      text-align: center;
-      line-height: 1.2;
-    }
-    .phase-step.current .step-name { color: var(--gold); font-weight: 700; }
-    .step-line {
-      flex: 1;
-      height: 2px;
-      background: var(--cream-dark);
-      min-width: 4px;
-      margin-bottom: 14px;
-      border-radius: 99px;
-      transition: background .3s;
-    }
-    .step-line.done { background: var(--green-light); }
+/* ── PROGRESS ── */
+.prog-wrap{background:var(--white);border-radius:var(--r3);margin:10px 13px 0;padding:14px 15px;box-shadow:var(--s1)}
+.prog-label{font-size:.65rem;font-weight:700;color:var(--text3);letter-spacing:.07em;text-transform:uppercase;margin-bottom:10px}
+.steps{display:flex;align-items:center;overflow-x:auto;padding-bottom:2px;-ms-overflow-style:none;scrollbar-width:none}
+.steps::-webkit-scrollbar{display:none}
+.step{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:34px;flex-shrink:0}
+.sdot{width:30px;height:30px;border-radius:50%;background:var(--cream2);display:flex;align-items:center;justify-content:center;font-size:.88rem;transition:all .3s}
+.step.done .sdot{background:var(--g4)}
+.step.cur .sdot{background:var(--gold2);box-shadow:0 0 0 3px var(--gold4);transform:scale(1.18)}
+.sname{font-size:.55rem;font-weight:500;color:var(--text3);text-align:center;line-height:1.2}
+.step.cur .sname{color:var(--gold);font-weight:700}
+.sline{flex:1;height:2px;background:var(--cream2);min-width:4px;margin-bottom:14px;border-radius:99px;transition:background .3s}
+.sline.done{background:var(--g4)}
+.bar-bg{height:6px;background:var(--cream2);border-radius:99px;overflow:hidden;margin-top:10px}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--g3),var(--gold2));border-radius:99px;transition:width .6s ease}
+.bar-pct{text-align:right;font-size:.65rem;color:var(--text3);margin-top:3px}
 
-    .linear-bar { margin-top: 12px; }
-    .bar-bg {
-      height: 7px;
-      background: var(--cream-dark);
-      border-radius: 99px;
-      overflow: hidden;
-    }
-    .bar-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--green-light), var(--gold-light));
-      border-radius: 99px;
-      transition: width .6s ease;
-    }
-    .bar-pct {
-      text-align: right;
-      font-size: .68rem;
-      color: var(--text-light);
-      margin-top: 3px;
-    }
+/* ── ALERT CARDS ── */
+.alert-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 13px 0}
+.alert-card{
+  border-radius:var(--r2);padding:14px 13px;
+  display:flex;flex-direction:column;gap:6px;cursor:pointer;
+  transition:transform .15s,box-shadow .15s;active:transform:scale(.97)
+}
+.alert-card:active{transform:scale(.97)}
+.alert-card.ok{background:var(--g6);border:1.5px solid var(--g5)}
+.alert-card.warn{background:var(--amber3);border:1.5px solid #f0b890}
+.alert-card.crit{background:var(--red3);border:1.5px solid #f5b0b0}
+.ac-icon{font-size:1.6rem;line-height:1}
+.ac-label{font-size:.65rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.alert-card.ok .ac-label{color:var(--g2)}
+.alert-card.warn .ac-label{color:var(--amber)}
+.alert-card.crit .ac-label{color:var(--red)}
+.ac-time{font-family:'Lora',serif;font-size:1.45rem;font-weight:600;line-height:1}
+.alert-card.ok .ac-time{color:var(--g1)}
+.alert-card.warn .ac-time{color:var(--amber)}
+.alert-card.crit .ac-time{color:var(--red)}
+.ac-sub{font-size:.7rem;color:var(--text3)}
 
-    /* ── Buttons ── */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 12px 18px;
-      border-radius: var(--radius-md);
-      font-size: .88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all .2s;
-      border: none;
-      font-family: inherit;
-    }
-    .btn-primary { background: var(--green-main); color: var(--white); width: 100%; margin-top: 12px; }
-    .btn-primary:active { background: var(--green-deep); transform: scale(.98); }
-    .btn-gold { background: var(--gold); color: var(--white); width: 100%; margin-top: 10px; }
-    .btn-gold:active { background: var(--brown); }
-    .btn-outline {
-      border: 1.5px solid var(--green-light);
-      color: var(--green-main);
-      background: transparent;
-      padding: 9px 14px;
-      font-size: .82rem;
-    }
-    .btn-outline:active { background: var(--green-pale); }
-    .btn-ghost { color: var(--text-light); font-size: .82rem; padding: 8px 12px; }
+/* ── MUDA ALERT ── */
+.muda-card{
+  margin:10px 13px 0;border-radius:var(--r2);padding:14px 15px;
+  background:var(--gold4);border:1.5px solid var(--gold3);
+  display:flex;align-items:center;gap:12px;
+}
+.muda-card.hidden{display:none}
+.muda-em{font-size:2rem}
+.muda-body{}
+.muda-title{font-size:.85rem;font-weight:700;color:var(--gold)}
+.muda-txt{font-size:.76rem;color:var(--text2);margin-top:2px;line-height:1.4}
 
-    /* ── Temp slider ── */
-    .temp-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 6px;
-    }
-    .temp-row input[type=range] {
-      flex: 1;
-      accent-color: var(--green-main);
-      height: 4px;
-    }
-    .temp-val {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--green-deep);
-      min-width: 44px;
-      text-align: right;
-    }
-    .temp-lbl { font-size: .75rem; font-weight: 500; color: var(--text-mid); margin-bottom: 4px; }
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 16px;border-radius:var(--r2);font-size:.86rem;font-weight:600;cursor:pointer;transition:all .18s;border:none;font-family:inherit}
+.btn-green{background:var(--g2);color:var(--white);width:100%;margin-top:11px}
+.btn-green:active{background:var(--g1);transform:scale(.98)}
+.btn-gold{background:var(--gold);color:var(--white);width:100%;margin-top:9px}
+.btn-gold:active{background:#8a6010}
+.btn-outline{border:1.5px solid var(--g4);color:var(--g2);background:transparent;padding:9px 14px;font-size:.8rem}
+.btn-outline:active{background:var(--g6)}
+.btn-red{background:var(--red2);color:var(--white)}
+.btn-red:active{background:var(--red)}
+.btn-sm{padding:8px 13px;font-size:.78rem}
 
-    /* ── Feeding timer ── */
-    .feeding-timer {
-      border-radius: var(--radius-lg);
-      margin: 13px 13px 0;
-      padding: 18px 18px;
-      color: var(--white);
-      transition: background .4s;
-    }
-    .timer-state-ok { background: linear-gradient(135deg, var(--green-main), var(--green-deep)); }
-    .timer-state-warn { background: linear-gradient(135deg, #e67e22, #c0392b); }
-    .timer-state-neutral { background: linear-gradient(135deg, var(--gold), var(--brown)); }
-    .timer-lbl {
-      font-size: .68rem;
-      font-weight: 600;
-      letter-spacing: .09em;
-      text-transform: uppercase;
-      opacity: .85;
-      margin-bottom: 4px;
-    }
-    .timer-big {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.3rem;
-      font-weight: 600;
-      line-height: 1;
-    }
-    .timer-sub { font-size: .78rem; margin-top: 5px; opacity: .9; }
+/* ── LOG LISTS ── */
+.log-item{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid var(--cream2)}
+.log-item:last-child{border-bottom:none}
+.log-time{font-family:'Lora',serif;font-size:.9rem;color:var(--g1);font-weight:600;min-width:42px}
+.log-body{flex:1}
+.log-tag{font-size:.76rem;font-weight:600;color:var(--gold)}
+.log-note{font-size:.72rem;color:var(--text3);margin-top:2px}
+.log-ago{font-size:.65rem;color:var(--text3)}
 
-    /* ── Feed form ── */
-    .field-label {
-      font-size: .72rem;
-      font-weight: 600;
-      color: var(--text-mid);
-      letter-spacing: .03em;
-      margin-bottom: 5px;
-      display: block;
-    }
-    .field-input {
-      width: 100%;
-      border: 1.5px solid var(--cream-dark);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      font-size: .88rem;
-      color: var(--text-dark);
-      background: var(--cream);
-      outline: none;
-      transition: border .2s;
-    }
-    .field-input:focus { border-color: var(--green-light); }
-    textarea.field-input { resize: none; min-height: 68px; }
+/* ── NOTE LIST ── */
+.note-item{padding:10px 0;border-bottom:1px solid var(--cream2)}
+.note-item:last-child{border-bottom:none}
+.note-date{font-size:.65rem;font-weight:700;color:var(--g2);margin-bottom:3px;letter-spacing:.03em}
+.note-txt{font-size:.82rem;color:var(--text2);line-height:1.45}
+.photo-thumb{width:100%;border-radius:var(--r2);object-fit:cover;max-height:160px;margin-top:7px;display:block;cursor:pointer}
+.photo-ph{
+  width:100%;height:80px;border-radius:var(--r2);
+  background:var(--cream2);border:2px dashed var(--g4);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:4px;color:var(--text3);font-size:.75rem;cursor:pointer;margin-top:8px;transition:background .18s;
+}
+.photo-ph:active{background:var(--g6)}
 
-    .qty-row { display: flex; gap: 7px; margin: 6px 0; }
-    .qty-btn {
-      flex: 1;
-      padding: 9px 4px;
-      border-radius: var(--radius-sm);
-      background: var(--cream-dark);
-      color: var(--text-mid);
-      font-size: .78rem;
-      font-weight: 500;
-      text-align: center;
-      cursor: pointer;
-      border: 2px solid transparent;
-      transition: all .18s;
-    }
-    .qty-btn.sel {
-      background: var(--gold-pale);
-      border-color: var(--gold);
-      color: var(--brown);
-      font-weight: 700;
-    }
+/* ── INPUTS ── */
+.lbl{font-size:.7rem;font-weight:600;color:var(--text2);letter-spacing:.03em;margin-bottom:4px;display:block}
+.inp{width:100%;border:1.5px solid var(--cream2);border-radius:var(--r1);padding:10px 12px;font-size:.86rem;color:var(--text1);background:var(--cream);outline:none;transition:border .18s}
+.inp:focus{border-color:var(--g3)}
+textarea.inp{resize:none;min-height:66px}
+.qty-row{display:flex;gap:6px;margin:5px 0}
+.qb{flex:1;padding:9px 4px;border-radius:var(--r1);background:var(--cream2);color:var(--text2);font-size:.75rem;font-weight:500;text-align:center;cursor:pointer;border:2px solid transparent;transition:all .15s}
+.qb.sel{background:var(--gold4);border-color:var(--gold2);color:var(--gold);font-weight:700}
+.spacer{height:9px}
 
-    /* ── Feed log ── */
-    .feed-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 11px 0;
-      border-bottom: 1px solid var(--cream-dark);
-    }
-    .feed-item:last-child { border-bottom: none; }
-    .feed-hhmm {
-      font-family: 'Playfair Display', serif;
-      font-size: .92rem;
-      color: var(--green-deep);
-      font-weight: 600;
-      min-width: 44px;
-    }
-    .feed-detail { flex: 1; }
-    .feed-qty { font-size: .8rem; font-weight: 600; color: var(--gold); }
-    .feed-note-txt { font-size: .75rem; color: var(--text-light); margin-top: 2px; }
-    .feed-ago { font-size: .68rem; color: var(--text-light); }
+/* ── MODAL ── */
+.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;display:none;align-items:flex-end}
+.backdrop.open{display:flex}
+.sheet{
+  background:var(--white);border-radius:var(--r3) var(--r3) 0 0;width:100%;
+  padding:18px 17px;padding-bottom:calc(18px + var(--sb));
+  transform:translateY(100%);transition:transform .34s cubic-bezier(.32,1,.23,1);
+  max-height:90dvh;overflow-y:auto;
+}
+.backdrop.open .sheet{transform:translateY(0)}
+.handle{width:36px;height:4px;background:var(--cream2);border-radius:99px;margin:0 auto 15px}
+.stitle{font-family:'Lora',serif;font-size:1.1rem;color:var(--g1);margin-bottom:13px}
+.confirm-row{display:flex;gap:8px;margin-top:4px}
+.confirm-row button{flex:1}
 
-    /* ── Notes ── */
-    .note-item {
-      padding: 10px 0;
-      border-bottom: 1px solid var(--cream-dark);
-    }
-    .note-item:last-child { border-bottom: none; }
-    .note-date { font-size: .68rem; font-weight: 700; color: var(--green-main); margin-bottom: 3px; letter-spacing: .02em; }
-    .note-text { font-size: .83rem; color: var(--text-mid); line-height: 1.45; }
-    .photo-thumb {
-      width: 100%;
-      border-radius: var(--radius-md);
-      object-fit: cover;
-      max-height: 170px;
-      margin-top: 7px;
-      cursor: pointer;
-      display: block;
-    }
-    .photo-ph {
-      width: 100%;
-      height: 90px;
-      border-radius: var(--radius-md);
-      background: var(--cream-dark);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      color: var(--text-light);
-      font-size: .78rem;
-      cursor: pointer;
-      border: 2px dashed var(--green-pale);
-      margin-top: 8px;
-      transition: background .18s;
-    }
-    .photo-ph:hover { background: var(--green-pale); }
+/* ── STEPPER ── */
+.stepper{display:flex;align-items:center;gap:16px;justify-content:center;margin:13px 0}
+.sbtn{width:46px;height:46px;border-radius:50%;background:var(--g6);color:var(--g1);font-size:1.4rem;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .15s}
+.sbtn:active{background:var(--g4)}
+.snum{font-family:'Lora',serif;font-size:2.6rem;font-weight:600;color:var(--g1);min-width:68px;text-align:center}
 
-    /* ── Modal ── */
-    .backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,.42);
-      z-index: 200;
-      display: none;
-      align-items: flex-end;
-    }
-    .backdrop.open { display: flex; }
-    .sheet {
-      background: var(--white);
-      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
-      width: 100%;
-      padding: 20px 18px;
-      padding-bottom: calc(20px + var(--safe-bottom));
-      transform: translateY(100%);
-      transition: transform .35s cubic-bezier(.32,1,.23,1);
-      max-height: 90dvh;
-      overflow-y: auto;
-    }
-    .backdrop.open .sheet { transform: translateY(0); }
-    .handle {
-      width: 36px; height: 4px;
-      background: var(--cream-dark);
-      border-radius: 99px;
-      margin: 0 auto 16px;
-    }
-    .sheet-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.15rem;
-      color: var(--green-deep);
-      margin-bottom: 14px;
-    }
+/* ── NOTIF BANNER ── */
+.notif-banner{
+  margin:10px 13px 0;border-radius:var(--r2);padding:12px 14px;
+  background:var(--cream2);border:1.5px solid var(--cream3);
+  display:flex;align-items:center;gap:10px;
+}
+.notif-banner.hidden{display:none}
+.notif-body{flex:1}
+.notif-body p{font-size:.78rem;color:var(--text2);line-height:1.4}
+.notif-body strong{font-size:.8rem;color:var(--g1)}
 
-    /* ── Stepper ── */
-    .stepper {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      justify-content: center;
-      margin: 14px 0;
-    }
-    .step-btn {
-      width: 46px; height: 46px;
-      border-radius: 50%;
-      background: var(--green-pale);
-      color: var(--green-deep);
-      font-size: 1.4rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background .18s;
-    }
-    .step-btn:active { background: var(--green-light); }
-    .step-num {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.8rem;
-      font-weight: 600;
-      color: var(--green-deep);
-      min-width: 72px;
-      text-align: center;
-    }
+/* ── GUIDE ── */
+.gph{padding:12px 0;border-bottom:1px solid var(--cream2)}
+.gph:last-child{border-bottom:none}
+.gph-head{display:flex;align-items:center;gap:7px;margin-bottom:7px}
+.gem{font-size:1.35rem}.gnm{font-family:'Lora',serif;font-size:.92rem;color:var(--g1)}
+.gtag{font-size:.62rem;font-weight:700;background:var(--cream2);color:var(--text2);padding:2px 7px;border-radius:99px;margin-left:auto}
+.gtag.cur{background:var(--gold4);color:var(--gold)}
+.ggrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:7px}
+.gcell{background:var(--cream);border-radius:var(--r1);padding:7px 9px}
+.gclbl{font-size:.6rem;font-weight:700;color:var(--text3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.gcval{font-size:.78rem;font-weight:600;color:var(--text1)}
+.gdesc{font-size:.75rem;color:var(--text2);line-height:1.5;background:var(--gold4);padding:8px 10px;border-radius:var(--r1);border-left:3px solid var(--gold2)}
 
-    /* ── Guide ── */
-    .guide-ph {
-      padding: 13px 0;
-      border-bottom: 1px solid var(--cream-dark);
-    }
-    .guide-ph:last-child { border-bottom: none; }
-    .guide-ph-head {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    .guide-em { font-size: 1.45rem; }
-    .guide-nm {
-      font-family: 'Playfair Display', serif;
-      font-size: .95rem;
-      color: var(--green-deep);
-    }
-    .guide-tag {
-      font-size: .64rem;
-      font-weight: 700;
-      background: var(--cream-dark);
-      color: var(--text-mid);
-      padding: 2px 7px;
-      border-radius: 99px;
-      margin-left: auto;
-    }
-    .guide-tag.current { background: var(--gold-pale); color: var(--brown); }
-    .guide-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
-      margin-bottom: 8px;
-    }
-    .guide-cell {
-      background: var(--cream);
-      border-radius: var(--radius-sm);
-      padding: 7px 9px;
-    }
-    .guide-cell-lbl {
-      font-size: .62rem;
-      font-weight: 700;
-      color: var(--text-light);
-      letter-spacing: .06em;
-      text-transform: uppercase;
-      margin-bottom: 2px;
-    }
-    .guide-cell-val { font-size: .8rem; font-weight: 600; color: var(--text-dark); }
-    .guide-desc {
-      font-size: .76rem;
-      color: var(--text-mid);
-      line-height: 1.5;
-      background: var(--gold-pale);
-      padding: 8px 10px;
-      border-radius: var(--radius-sm);
-      border-left: 3px solid var(--gold);
-    }
+/* ── TOAST ── */
+#toast{
+  position:fixed;bottom:calc(var(--nav) + var(--sb) + 10px);left:50%;
+  transform:translateX(-50%) translateY(14px);
+  background:var(--g1);color:var(--cream);
+  padding:10px 20px;border-radius:99px;font-size:.81rem;font-weight:500;
+  box-shadow:var(--s3);z-index:999;opacity:0;transition:all .26s ease;
+  white-space:nowrap;pointer-events:none;
+}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-    /* ── Confirm ── */
-    .confirm-msg { font-size: .88rem; color: var(--text-mid); line-height: 1.55; margin-bottom: 16px; }
-    .confirm-row { display: flex; gap: 9px; }
-    .confirm-row button { flex: 1; }
+/* ── LIGHTBOX ── */
+#lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:400;align-items:center;justify-content:center}
+#lightbox.open{display:flex}
+#lightbox img{max-width:96vw;max-height:92dvh;border-radius:var(--r2);object-fit:contain}
 
-    /* ── Toast ── */
-    #toast {
-      position: fixed;
-      bottom: calc(var(--nav-h) + var(--safe-bottom) + 12px);
-      left: 50%;
-      transform: translateX(-50%) translateY(16px);
-      background: var(--green-deep);
-      color: var(--white);
-      padding: 10px 20px;
-      border-radius: 99px;
-      font-size: .83rem;
-      font-weight: 500;
-      box-shadow: var(--shadow-lg);
-      z-index: 999;
-      opacity: 0;
-      transition: all .28s ease;
-      white-space: nowrap;
-      pointer-events: none;
-    }
-    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+/* ── MISC ── */
+.empty{color:var(--text3);font-size:.8rem;text-align:center;padding:13px 0}
+.temp-row{display:flex;align-items:center;gap:10px;margin-top:5px}
+.temp-row input[type=range]{flex:1;accent-color:var(--g2)}
+.temp-val{font-family:'Lora',serif;font-size:1rem;font-weight:600;color:var(--g1);min-width:42px;text-align:right}
 
-    /* ── Lightbox ── */
-    #lightbox {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,.88);
-      z-index: 400;
-      align-items: center;
-      justify-content: center;
-    }
-    #lightbox.open { display: flex; }
-    #lightbox img {
-      max-width: 95vw;
-      max-height: 92dvh;
-      border-radius: var(--radius-md);
-      object-fit: contain;
-    }
-
-    /* ── Pages ── */
-    .page { display: none; }
-    .page.active { display: block; }
-    .empty { color: var(--text-light); font-size: .82rem; text-align: center; padding: 14px 0; }
-  </style>
+/* ── CHECKLIST ── */
+.check-hero{
+  margin:12px 13px 0;border-radius:var(--r3);padding:18px 18px 16px;
+  background:linear-gradient(135deg,#2a4a1e 0%,#4a7a28 100%);color:var(--cream);
+}
+.check-hero h2{font-family:'Lora',serif;font-style:italic;font-size:1.2rem;margin-bottom:4px}
+.check-hero p{font-size:.76rem;color:#c0dca8;line-height:1.45}
+.check-progress-row{display:flex;align-items:center;gap:10px;margin-top:12px}
+.check-bar-bg{flex:1;height:8px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
+.check-bar-fill{height:100%;background:var(--gold3);border-radius:99px;transition:width .4s ease}
+.check-pct{font-family:'Lora',serif;font-size:1rem;font-weight:600;color:var(--gold3);min-width:36px;text-align:right}
+.check-complete-badge{
+  margin:10px 13px 0;border-radius:var(--r2);padding:14px 16px;
+  background:var(--g6);border:2px solid var(--g4);
+  display:flex;align-items:center;gap:12px;
+}
+.check-complete-badge.hidden{display:none}
+.check-section{margin:10px 13px 0}
+.check-section-title{
+  font-size:.65rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--text3);margin-bottom:7px;padding-left:2px;
+}
+.check-card{background:var(--white);border-radius:var(--r2);box-shadow:var(--s1);overflow:hidden}
+.check-item{
+  display:flex;align-items:flex-start;gap:12px;padding:13px 15px;
+  border-bottom:1px solid var(--cream2);cursor:pointer;
+  transition:background .15s;
+}
+.check-item:last-child{border-bottom:none}
+.check-item:active{background:var(--cream)}
+.check-item.done{opacity:.55}
+.check-box{
+  width:24px;height:24px;border-radius:6px;border:2px solid var(--cream3);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  margin-top:1px;transition:all .2s;background:var(--cream);
+}
+.check-item.done .check-box{background:var(--g2);border-color:var(--g2)}
+.check-box-tick{font-size:.75rem;color:var(--white);opacity:0;transition:opacity .15s}
+.check-item.done .check-box-tick{opacity:1}
+.check-text{flex:1}
+.check-name{font-size:.86rem;font-weight:600;color:var(--text1);line-height:1.3}
+.check-item.done .check-name{text-decoration:line-through;color:var(--text3)}
+.check-why{font-size:.72rem;color:var(--text3);margin-top:3px;line-height:1.4}
+.check-urgent{
+  display:inline-block;font-size:.6rem;font-weight:700;letter-spacing:.05em;
+  text-transform:uppercase;background:var(--red3);color:var(--red);
+  padding:2px 6px;border-radius:4px;margin-top:4px;
+}
+.check-reset-btn{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  margin:12px 13px 6px;padding:10px;border-radius:var(--r2);
+  background:transparent;border:1.5px solid var(--cream3);
+  color:var(--text3);font-size:.76rem;font-weight:500;width:calc(100% - 26px);cursor:pointer;
+}
+.check-reset-btn:active{background:var(--cream2)}
+</style>
 </head>
-
 <body>
 <div id="app">
 
-  <header class="header">
-    <div>
-      <div class="header-title">🐛 Gusanos de Seda</div>
-      <div class="header-subtitle" id="header-date"></div>
-    </div>
-    <div class="header-right">
-      <div class="worm-pill" onclick="openCountModal()">
-        🐛 <span id="worm-count-display">–</span>
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-left">
+    <h1>🐛 Gusanos de Seda</h1>
+    <p id="hdr-date"></p>
+  </div>
+  <div class="hdr-right">
+    <div class="pill" id="notif-pill" onclick="requestNotif()" style="display:none">🔔 Activar</div>
+    <div class="pill gold" onclick="openCountModal()">🐛 <span id="worm-n">–</span></div>
+    <div class="pill" onclick="openGuide()">📖</div>
+  </div>
+</header>
+
+<!-- PAGES -->
+<div class="pages">
+
+  <!-- ── PAGE: INICIO ── -->
+  <div class="page on" id="page-inicio">
+
+    <!-- Phase hero -->
+    <div class="phase-hero">
+      <div class="ph-label">Fase actual</div>
+      <div class="ph-row">
+        <div><div class="ph-name" id="ph-name">–</div></div>
+        <div class="ph-emoji" id="ph-emoji">🐛</div>
       </div>
-      <button class="guide-btn" onclick="openGuide()">📖 Guía</button>
-    </div>
-  </header>
-
-  <div class="page-content">
-
-    <!-- PAGE: Ciclo de vida -->
-    <div class="page active" id="page-ciclo">
-
-      <div class="phase-hero">
-        <div class="phase-label">Fase actual</div>
-        <div class="phase-row">
-          <div>
-            <div class="phase-name" id="phase-name">–</div>
-            <div class="phase-days-info" id="phase-days-info">–</div>
-          </div>
-          <div class="phase-emoji" id="phase-emoji">🥚</div>
-        </div>
-      </div>
-
-      <div class="progress-wrap">
-        <div class="progress-label">Progreso del ciclo completo</div>
-        <div class="phase-steps" id="phase-steps-row"></div>
-        <div class="linear-bar">
-          <div class="bar-bg"><div class="bar-fill" id="bar-fill" style="width:0%"></div></div>
-          <div class="bar-pct" id="bar-pct">0%</div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">🌡️ Temperatura y avance</div>
-        <div class="temp-lbl">Temperatura ambiente</div>
-        <div class="temp-row">
-          <input type="range" id="temp-slider" min="15" max="35" value="25" oninput="updateTemp(this.value)" />
-          <div class="temp-val" id="temp-val">25°C</div>
-        </div>
-        <button class="btn btn-primary" onclick="confirmAdvance()">
-          Avanzar a la siguiente fase →
-        </button>
-      </div>
-
-      <div class="card">
-        <div class="card-title">📓 Notas del día</div>
-        <textarea class="field-input" id="note-input" placeholder="¿Qué observas hoy? Mudas, comportamiento, color…" rows="3"></textarea>
-        <input type="file" id="photo-input" accept="image/*" style="display:none" onchange="handlePhoto(event)" />
-        <div id="photo-area" style="margin-top:9px;">
-          <div class="photo-ph" onclick="document.getElementById('photo-input').click()">
-            <span style="font-size:1.7rem;">📸</span>
-            <span>Añadir foto del día</span>
-          </div>
-        </div>
-        <button class="btn btn-primary" onclick="saveNote()">Guardar nota</button>
-        <div id="notes-list" style="margin-top:12px;"></div>
-      </div>
-
+      <div class="ph-meta" id="ph-meta">–</div>
     </div>
 
-    <!-- PAGE: Alimentación -->
-    <div class="page" id="page-alimentacion">
-
-      <div class="feeding-timer timer-state-neutral" id="timer-card">
-        <div class="timer-lbl">Última toma</div>
-        <div class="timer-big" id="timer-big">–</div>
-        <div class="timer-sub" id="timer-sub">Registra la primera toma</div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">🌿 Registrar toma</div>
-
-        <label class="field-label">Hora</label>
-        <input type="time" class="field-input" id="feed-time" />
-
-        <div style="height:9px"></div>
-        <label class="field-label">Cantidad de hojas</label>
-        <div class="qty-row">
-          <div class="qty-btn" data-qty="pequeño" onclick="selQty(this)">🤏<br><span style="font-size:.68rem">Pequeño</span></div>
-          <div class="qty-btn sel" data-qty="medio" onclick="selQty(this)">✋<br><span style="font-size:.68rem">Medio</span></div>
-          <div class="qty-btn" data-qty="grande" onclick="selQty(this)">🖐<br><span style="font-size:.68rem">Grande</span></div>
-        </div>
-
-        <div style="height:9px"></div>
-        <label class="field-label">Nota (opcional)</label>
-        <input type="text" class="field-input" id="feed-note" placeholder="Ej: comieron muy bien, hojas tiernas…" />
-
-        <button class="btn btn-gold" onclick="saveFeed()">✅ Registrar toma</button>
-      </div>
-
-      <div class="card">
-        <div class="card-title">📋 Últimas tomas</div>
-        <div id="feed-history"></div>
-      </div>
-
+    <!-- Progress -->
+    <div class="prog-wrap">
+      <div class="prog-label">Ciclo completo</div>
+      <div class="steps" id="steps-row"></div>
+      <div class="bar-bg"><div class="bar-fill" id="bar-fill" style="width:0%"></div></div>
+      <div class="bar-pct" id="bar-pct">0%</div>
     </div>
 
-  </div><!-- /page-content -->
+    <!-- Muda alert -->
+    <div class="muda-card hidden" id="muda-card">
+      <div class="muda-em">🔔</div>
+      <div class="muda-body">
+        <div class="muda-title" id="muda-title">Señal de muda próxima</div>
+        <div class="muda-txt" id="muda-txt"></div>
+      </div>
+    </div>
 
-  <nav class="bottom-nav">
-    <button class="nav-btn active" id="nav-ciclo" onclick="showPage('ciclo')">
-      <span class="nav-icon">🐛</span>
-      Ciclo de vida
-    </button>
-    <button class="nav-btn" id="nav-alimentacion" onclick="showPage('alimentacion')">
-      <span class="nav-icon">🌿</span>
-      Alimentación
-    </button>
-  </nav>
+    <!-- Alert grid -->
+    <div class="alert-grid">
+      <div class="alert-card ok" id="ac-food" onclick="quickFeed()">
+        <div class="ac-icon">🌿</div>
+        <div class="ac-label">Comida</div>
+        <div class="ac-time" id="ac-food-time">–</div>
+        <div class="ac-sub" id="ac-food-sub">Toca para registrar</div>
+      </div>
+      <div class="alert-card ok" id="ac-paper" onclick="quickPaper()">
+        <div class="ac-icon">🗂️</div>
+        <div class="ac-label">Papel</div>
+        <div class="ac-time" id="ac-paper-time">–</div>
+        <div class="ac-sub" id="ac-paper-sub">Toca para registrar</div>
+      </div>
+    </div>
 
-</div>
+    <!-- Advance phase -->
+    <div class="card">
+      <div class="ctitle">🌡️ Temperatura y fase</div>
+      <span class="lbl">Temperatura ambiente</span>
+      <div class="temp-row">
+        <input type="range" min="15" max="35" value="25" id="temp-sl" oninput="updTemp(this.value)"/>
+        <div class="temp-val" id="temp-val">25°C</div>
+      </div>
+      <button class="btn btn-green" onclick="confirmAdvance()">Avanzar a la siguiente fase →</button>
+    </div>
 
-<!-- Toast -->
+    <!-- Notif banner -->
+    <div class="notif-banner" id="notif-banner">
+      <div style="font-size:1.5rem">🔔</div>
+      <div class="notif-body">
+        <strong>Activa las alertas</strong>
+        <p>Recibirás avisos de comida y cambio de papel aunque tengas la app cerrada.</p>
+      </div>
+      <button class="btn btn-outline btn-sm" onclick="requestNotif()">Activar</button>
+    </div>
+
+  </div>
+
+  <!-- ── PAGE: CHECKLIST ── -->
+  <div class="page" id="page-check">
+
+    <div class="check-hero">
+      <h2>✅ Antes de traerlos a casa</h2>
+      <p>Completa esta lista antes de que lleguen los gusanos. En L5 no hay margen para improvisar.</p>
+      <div class="check-progress-row">
+        <div class="check-bar-bg"><div class="check-bar-fill" id="check-bar" style="width:0%"></div></div>
+        <div class="check-pct" id="check-pct">0%</div>
+      </div>
+    </div>
+
+    <div class="check-complete-badge hidden" id="check-done-badge">
+      <div style="font-size:2rem">🎉</div>
+      <div>
+        <div style="font-weight:700;color:var(--g1);font-size:.9rem">¡Todo listo!</div>
+        <div style="font-size:.75rem;color:var(--text2);margin-top:2px">Ya podéis traer los gusanos a casa.</div>
+      </div>
+    </div>
+
+    <div class="check-section">
+      <div class="check-section-title">🌿 Alimentación</div>
+      <div class="check-card" id="check-group-food"></div>
+    </div>
+
+    <div class="check-section">
+      <div class="check-section-title">🏠 Hábitat</div>
+      <div class="check-card" id="check-group-habitat"></div>
+    </div>
+
+    <div class="check-section">
+      <div class="check-section-title">🫧 Fase del capullo</div>
+      <div class="check-card" id="check-group-capullo"></div>
+    </div>
+
+    <div class="check-section">
+      <div class="check-section-title">👨‍👧‍👧 Familia preparada</div>
+      <div class="check-card" id="check-group-familia"></div>
+    </div>
+
+    <button class="check-reset-btn" onclick="resetChecklist()">↩ Reiniciar checklist</button>
+
+  </div>
+
+  <!-- ── PAGE: REGISTROS ── -->
+  <div class="page" id="page-reg">
+
+    <div class="card">
+      <div class="ctitle">🌿 Registrar toma</div>
+      <span class="lbl">Hora</span>
+      <input type="time" class="inp" id="feed-time"/>
+      <div class="spacer"></div>
+      <span class="lbl">Cantidad</span>
+      <div class="qty-row">
+        <div class="qb" data-q="pequeño" onclick="selQ(this)">🤏<br><span style="font-size:.65rem">Pequeño</span></div>
+        <div class="qb sel" data-q="medio" onclick="selQ(this)">✋<br><span style="font-size:.65rem">Medio</span></div>
+        <div class="qb" data-q="grande" onclick="selQ(this)">🖐<br><span style="font-size:.65rem">Grande</span></div>
+      </div>
+      <div class="spacer"></div>
+      <span class="lbl">Nota (opcional)</span>
+      <input type="text" class="inp" id="feed-note" placeholder="Ej: comieron muy bien"/>
+      <button class="btn btn-gold" onclick="saveFeed()">✅ Registrar toma</button>
+    </div>
+
+    <div class="card">
+      <div class="ctitle">🗂️ Registrar cambio de papel</div>
+      <span class="lbl">Nota (opcional)</span>
+      <input type="text" class="inp" id="paper-note" placeholder="Ej: muchas heces, crecimiento visible"/>
+      <button class="btn btn-green" onclick="savePaper()">✅ Registrar cambio de papel</button>
+    </div>
+
+    <div class="card">
+      <div class="ctitle">📋 Historial (últimas 12 acciones)</div>
+      <div id="reg-history"></div>
+    </div>
+
+  </div>
+
+  <!-- ── PAGE: DIARIO ── -->
+  <div class="page" id="page-diario">
+
+    <div class="card">
+      <div class="ctitle">📓 Nota del día</div>
+      <textarea class="inp" id="note-inp" placeholder="Observaciones: mudas, tamaño, comportamiento, color…" rows="3"></textarea>
+      <input type="file" id="photo-inp" accept="image/*" style="display:none" onchange="handlePhoto(event)"/>
+      <div id="photo-area">
+        <div class="photo-ph" onclick="document.getElementById('photo-inp').click()">
+          <span style="font-size:1.6rem">📸</span><span>Añadir foto del día</span>
+        </div>
+      </div>
+      <button class="btn btn-green" onclick="saveNote()">Guardar nota</button>
+    </div>
+
+    <div class="card">
+      <div class="ctitle">📅 Diario</div>
+      <div id="notes-list"></div>
+    </div>
+
+  </div>
+
+</div><!-- /pages -->
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+  <button class="nb on" id="nb-inicio" onclick="showPage('inicio')">
+    <span class="ni">🏠</span>Inicio
+  </button>
+  <button class="nb" id="nb-check" onclick="showPage('check')">
+    <span class="ni">✅</span>Preparación
+  </button>
+  <button class="nb" id="nb-reg" onclick="showPage('reg')">
+    <span class="ni">✏️</span>Registrar
+  </button>
+  <button class="nb" id="nb-diario" onclick="showPage('diario')">
+    <span class="ni">📓</span>Diario
+  </button>
+</nav>
+</div><!-- /app -->
+
+<!-- TOAST -->
 <div id="toast"></div>
 
-<!-- Lightbox -->
+<!-- LIGHTBOX -->
 <div id="lightbox" onclick="this.classList.remove('open')">
-  <img id="lb-img" src="" alt="Foto" />
+  <img id="lb-img" src="" alt="Foto"/>
 </div>
 
-<!-- Modal: Confirm advance -->
-<div class="backdrop" id="modal-confirm">
+<!-- MODAL: Confirm advance -->
+<div class="backdrop" id="m-confirm">
   <div class="sheet">
     <div class="handle"></div>
-    <div class="sheet-title">¿Avanzar de fase?</div>
-    <div class="confirm-msg" id="confirm-msg"></div>
+    <div class="stitle">¿Avanzar de fase?</div>
+    <p style="font-size:.86rem;color:var(--text2);line-height:1.55;margin-bottom:14px" id="confirm-txt"></p>
     <div class="confirm-row">
-      <button class="btn btn-outline" onclick="closeModal('modal-confirm')">Cancelar</button>
-      <button class="btn btn-primary" style="margin:0;" onclick="doAdvance()">Confirmar</button>
+      <button class="btn btn-outline" onclick="closeM('m-confirm')">Cancelar</button>
+      <button class="btn btn-green" style="margin:0" onclick="doAdvance()">Confirmar</button>
     </div>
   </div>
 </div>
 
-<!-- Modal: Worm count -->
-<div class="backdrop" id="modal-count">
+<!-- MODAL: Worm count -->
+<div class="backdrop" id="m-count">
   <div class="sheet">
     <div class="handle"></div>
-    <div class="sheet-title">🐛 Gusanos vivos</div>
+    <div class="stitle">🐛 Gusanos vivos</div>
     <div class="stepper">
-      <div class="step-btn" onclick="chCount(-1)">−</div>
-      <div class="step-num" id="step-num">0</div>
-      <div class="step-btn" onclick="chCount(+1)">+</div>
+      <div class="sbtn" onclick="chC(-1)">−</div>
+      <div class="snum" id="snum">0</div>
+      <div class="sbtn" onclick="chC(+1)">+</div>
     </div>
-    <button class="btn btn-primary" onclick="saveCount()">Guardar</button>
+    <button class="btn btn-green" onclick="saveCount()">Guardar</button>
   </div>
 </div>
 
-<!-- Modal: Guide -->
-<div class="backdrop" id="modal-guide">
-  <div class="sheet" style="max-height:92dvh;">
+<!-- MODAL: Guide -->
+<div class="backdrop" id="m-guide">
+  <div class="sheet" style="max-height:92dvh">
     <div class="handle"></div>
-    <div class="sheet-title">📖 Guía del ciclo</div>
+    <div class="stitle">📖 Guía del ciclo</div>
     <div id="guide-content"></div>
-    <button class="btn btn-outline" style="width:100%;margin-top:12px;" onclick="closeModal('modal-guide')">Cerrar</button>
+    <button class="btn btn-outline" style="width:100%;margin-top:11px" onclick="closeM('m-guide')">Cerrar</button>
+  </div>
+</div>
+
+<!-- MODAL: Quick feed confirm -->
+<div class="backdrop" id="m-qfeed">
+  <div class="sheet">
+    <div class="handle"></div>
+    <div class="stitle">🌿 Registrar toma rápida</div>
+    <p style="font-size:.84rem;color:var(--text2);margin-bottom:12px">¿Cantidad de hojas?</p>
+    <div class="qty-row" id="qf-qty">
+      <div class="qb" data-q="pequeño" onclick="selQF(this)">🤏<br><span style="font-size:.65rem">Pequeño</span></div>
+      <div class="qb sel" data-q="medio" onclick="selQF(this)">✋<br><span style="font-size:.65rem">Medio</span></div>
+      <div class="qb" data-q="grande" onclick="selQF(this)">🖐<br><span style="font-size:.65rem">Grande</span></div>
+    </div>
+    <button class="btn btn-gold" style="margin-top:12px" onclick="doQuickFeed()">✅ Registrar ahora</button>
   </div>
 </div>
 
 <script>
-/* ══ DATA ══ */
+/* ═══════════════════════ FASES ═══════════════════════ */
 const PHASES = [
-  {
-    id:'huevo', name:'Huevo', emoji:'🥚',
-    days:[10,14], tempBase:25, tempK:0.4,
-    feedFreq:null, ideal:'20–25°C',
-    desc:'Los huevos (grenas) necesitan un ambiente húmedo y oscuro. Temperatura ideal 20–25°C. No deben secarse ni mojarse directamente. Mantén el recipiente cubierto.',
-    molt:null
-  },
-  {
-    id:'l1', name:'Larva L1', emoji:'🐛',
-    days:[4,6], tempBase:25, tempK:0.4,
-    feedFreq:'3–4 veces/día', ideal:'24–26°C',
-    desc:'Recién nacidos, muy pequeños (3 mm). Necesitan hojas de morera tiernas y picadas muy finamente. Muy sensibles a la sequedad.',
-    molt:'Señal de muda: deja de comer y queda inmóvil 1–2 días. No molestar.'
-  },
-  {
-    id:'l2', name:'Larva L2', emoji:'🐛',
-    days:[3,5], tempBase:25, tempK:0.4,
-    feedFreq:'3–4 veces/día', ideal:'24–26°C',
-    desc:'Tras la primera muda. Algo más grandes. Hojas un poco mayores. Comen activamente entre mudas.',
-    molt:'Señal de muda: la cabeza se oscurece y queda quieto.'
-  },
-  {
-    id:'l3', name:'Larva L3', emoji:'🐛',
-    days:[4,6], tempBase:25, tempK:0.4,
-    feedFreq:'3–4 veces/día', ideal:'24–26°C',
-    desc:'Fase intermedia. Apetito notable. Se pueden dar hojas enteras medianas. El gusano empieza a ser claramente visible.',
-    molt:'Señal de muda: abdomen traslúcido, deja de comer aproximadamente 1 día.'
-  },
-  {
-    id:'l4', name:'Larva L4', emoji:'🐛',
-    days:[5,7], tempBase:25, tempK:0.4,
-    feedFreq:'4–5 veces/día', ideal:'24–27°C',
-    desc:'Gran apetito. Come hojas grandes. Esta fase y L5 son las más exigentes. Vigilar que nunca falte hoja fresca.',
-    molt:'Señal de muda: se queda muy quieto con la cabeza ligeramente levantada.'
-  },
-  {
-    id:'l5', name:'Larva L5', emoji:'🐛',
-    days:[7,10], tempBase:25, tempK:0.4,
-    feedFreq:'Cada 4–6 horas ⚠️', ideal:'24–27°C',
-    desc:'La fase más larga y voraz. Consume el 80% de toda la comida del ciclo. Crítico mantener hoja fresca constantemente. Al final el cuerpo se vuelve traslúcido y amarillento.',
-    molt:'Al final de L5 dejan de comer y empiezan a secretar seda: ¡hora del capullo! Coloca ramas o cartón para que suban.'
-  },
-  {
-    id:'capullo', name:'Capullo', emoji:'🫧',
-    days:[14,21], tempBase:25, tempK:0.4,
-    feedFreq:null, ideal:'22–25°C',
-    desc:'El gusano tarda 2–3 días en terminar el capullo. Después permanece inmóvil 2–3 semanas mientras se transforma. No mover ni abrir los capullos.',
-    molt:null
-  },
-  {
-    id:'mariposa', name:'Mariposa', emoji:'🦋',
-    days:[5,10], tempBase:25, tempK:0.4,
-    feedFreq:null, ideal:'20–25°C',
-    desc:'Bombyx mori adulto. No tiene boca funcional y no come. Vive solo para aparearse. La hembra pone 200–500 huevos que iniciarán el próximo ciclo.',
-    molt:null
-  }
+  {id:'l5',name:'Larva L5',emoji:'🐛',days:[7,10],feedH:5,paperH:24,
+   ideal:'24–27°C',feedFreq:'Cada 4–6 h ⚠️',
+   desc:'La fase más voraz. Come el 80% de toda la comida del ciclo. Hoja fresca SIEMPRE disponible. Al final el cuerpo se vuelve traslúcido y amarillento: señal de que va a hacer el capullo.',
+   molt:'El cuerpo se vuelve dorado-traslúcido, deja de comer y busca subir por las ramas. Pon ramas o cartón enrollado para que teja.',
+   moltDayPct:.80},
+  {id:'capullo',name:'Capullo',emoji:'🫧',days:[14,21],feedH:null,paperH:null,
+   ideal:'22–25°C',feedFreq:'No come',
+   desc:'Tarda 2–3 días en cerrar el capullo. Luego permanece inmóvil 2–3 semanas. No mover ni abrir. Mantener lugar seco y ventilado.',
+   molt:null,moltDayPct:null},
+  {id:'mariposa',name:'Mariposa',emoji:'🦋',days:[5,10],feedH:null,paperH:null,
+   ideal:'20–25°C',feedFreq:'No come',
+   desc:'Bombyx mori adulto. No tiene boca funcional. Vive para aparearse. La hembra pone 200–500 huevos (grenas) que iniciarán el próximo ciclo.',
+   molt:null,moltDayPct:null},
+];
+/* Fases completas para la guía */
+const ALL_PHASES = [
+  {id:'huevo',name:'Huevo',emoji:'🥚',days:[10,14],feedH:null,paperH:null,
+   ideal:'20–25°C',feedFreq:'No aplica',
+   desc:'Los huevos necesitan humedad y oscuridad. No mojarlos directamente. Eclosionan cuando la temperatura sube a 22°C+.',
+   molt:null},
+  {id:'l1',name:'Larva L1',emoji:'🐛',days:[4,6],feedH:7,paperH:48,
+   ideal:'24–26°C',feedFreq:'3–4 veces/día',
+   desc:'Muy pequeños (3 mm). Necesitan hojas tiernas picadas finamente. Muy sensibles a la sequedad.',
+   molt:'Deja de comer e queda inmóvil 1–2 días. No molestar.'},
+  {id:'l2',name:'Larva L2',emoji:'🐛',days:[3,5],feedH:7,paperH:36,
+   ideal:'24–26°C',feedFreq:'3–4 veces/día',
+   desc:'Algo más grandes. Hojas un poco mayores. Comen activamente entre mudas.',
+   molt:'La cabeza se oscurece y queda quieto.'},
+  {id:'l3',name:'Larva L3',emoji:'🐛',days:[4,6],feedH:7,paperH:24,
+   ideal:'24–26°C',feedFreq:'3–4 veces/día',
+   desc:'Fase intermedia. Apetito notable. Se pueden dar hojas medianas enteras.',
+   molt:'Abdomen traslúcido, deja de comer ~1 día.'},
+  {id:'l4',name:'Larva L4',emoji:'🐛',days:[5,7],feedH:6,paperH:24,
+   ideal:'24–27°C',feedFreq:'4–5 veces/día',
+   desc:'Gran apetito. Vigilar que nunca falte hoja.',
+   molt:'Queda muy quieto con la cabeza ligeramente levantada.'},
+  ...PHASES
 ];
 
-let state = {
-  phaseIdx: 0,
+/* ═══════════════════════ STATE ═══════════════════════ */
+let S = {
+  phaseIdx: 0,      // índice en PHASES[]
   phaseStart: new Date().toISOString(),
   wormCount: 30,
   temperature: 25,
-  notes: [],
-  feeds: [],
-  todayPhoto: null
+  lastFeed: null,   // timestamp ms
+  lastPaper: null,
+  feeds: [],        // [{ts,qty,note}]
+  papers: [],       // [{ts,note}]
+  notes: [],        // [{date,ts,text,photo}]
+  todayPhoto: null,
+  notifGranted: false,
 };
 let tmpCount = 0;
-let selectedQty = 'medio';
+let selQty = 'medio';
+let selQtyF = 'medio';
 
-function load() {
-  try {
-    const s = localStorage.getItem('seda2025');
-    if (s) state = { ...state, ...JSON.parse(s) };
-  } catch(e) {}
-}
-function save() { localStorage.setItem('seda2025', JSON.stringify(state)); }
+function load(){try{const r=localStorage.getItem('seda25');if(r)S={...S,...JSON.parse(r)}}catch(e){}}
+function save(){localStorage.setItem('seda25',JSON.stringify(S))}
 
-/* ══ PHASE ══ */
-function estDays(ph, temp) {
-  const avg = (ph.days[0] + ph.days[1]) / 2;
-  const f = 1 - (temp - ph.tempBase) * ph.tempK * 0.04;
-  return Math.max(1, Math.round(avg * Math.max(0.5, f)));
-}
-function daysSince(iso) { return Math.floor((Date.now() - new Date(iso)) / 86400000); }
+/* ═══════════════════════ RENDER PHASE ═══════════════════════ */
+function estDays(ph,temp){const avg=(ph.days[0]+ph.days[1])/2;const f=1-(temp-25)*0.04;return Math.max(1,Math.round(avg*Math.max(.5,f)))}
+function daysSince(iso){return Math.floor((Date.now()-new Date(iso))/86400000)}
 
-function renderPhase() {
-  const ph = PHASES[state.phaseIdx];
-  const elapsed = daysSince(state.phaseStart);
-  const est = estDays(ph, state.temperature);
-  const rem = Math.max(0, est - elapsed);
+function renderPhase(){
+  const ph=PHASES[S.phaseIdx];
+  const elapsed=daysSince(S.phaseStart);
+  const est=estDays(ph,S.temperature);
+  const rem=Math.max(0,est-elapsed);
+  document.getElementById('ph-name').textContent=ph.name;
+  document.getElementById('ph-emoji').textContent=ph.emoji;
+  let meta=`Día <b>${elapsed+1}</b> en esta fase`;
+  if(ph.days[0])meta+=` · Restan aprox. <b>${rem}</b> día${rem!==1?'s':''}`;
+  if(ph.feedFreq&&ph.feedFreq!=='No come')meta+=`<br>Alimentación: <b>${ph.feedFreq}</b>`;
+  document.getElementById('ph-meta').innerHTML=meta;
 
-  document.getElementById('phase-name').textContent = ph.name;
-  document.getElementById('phase-emoji').textContent = ph.emoji;
-  document.getElementById('phase-days-info').innerHTML =
-    `Día <span>${elapsed + 1}</span> en esta fase` +
-    (ph.days[0] ? ` · Restan aprox. <span>${rem}</span> día${rem !== 1 ? 's' : ''}` : '');
-
-  // Steps row
-  const row = document.getElementById('phase-steps-row');
-  row.innerHTML = '';
-  PHASES.forEach((p, i) => {
-    const step = document.createElement('div');
-    step.className = 'phase-step' + (i < state.phaseIdx ? ' done' : '') + (i === state.phaseIdx ? ' current' : '');
-    step.innerHTML = `<div class="step-dot">${p.emoji}</div><div class="step-name">${p.name.replace('Larva ','')}</div>`;
-    row.appendChild(step);
-    if (i < PHASES.length - 1) {
-      const ln = document.createElement('div');
-      ln.className = 'step-line' + (i < state.phaseIdx ? ' done' : '');
-      row.appendChild(ln);
-    }
+  // Steps
+  const row=document.getElementById('steps-row');
+  row.innerHTML='';
+  PHASES.forEach((p,i)=>{
+    const s=document.createElement('div');
+    s.className='step'+(i<S.phaseIdx?' done':'')+(i===S.phaseIdx?' cur':'');
+    s.innerHTML=`<div class="sdot">${p.emoji}</div><div class="sname">${p.name.replace('Larva ','')}</div>`;
+    row.appendChild(s);
+    if(i<PHASES.length-1){const l=document.createElement('div');l.className='sline'+(i<S.phaseIdx?' done':'');row.appendChild(l)}
   });
+  const pct=Math.round(S.phaseIdx/(PHASES.length-1)*100);
+  document.getElementById('bar-fill').style.width=pct+'%';
+  document.getElementById('bar-pct').textContent=pct+'%';
+  document.getElementById('worm-n').textContent=S.wormCount;
+  document.getElementById('temp-sl').value=S.temperature;
+  document.getElementById('temp-val').textContent=S.temperature+'°C';
 
-  const pct = Math.round(state.phaseIdx / (PHASES.length - 1) * 100);
-  document.getElementById('bar-fill').style.width = pct + '%';
-  document.getElementById('bar-pct').textContent = pct + '%';
-  document.getElementById('worm-count-display').textContent = state.wormCount;
-  document.getElementById('temp-slider').value = state.temperature;
-  document.getElementById('temp-val').textContent = state.temperature + '°C';
-}
-
-function updateTemp(v) {
-  state.temperature = parseInt(v);
-  document.getElementById('temp-val').textContent = v + '°C';
-  renderPhase();
-  save();
-}
-
-function confirmAdvance() {
-  if (state.phaseIdx >= PHASES.length - 1) { showToast('¡Ya están en la última fase! 🦋'); return; }
-  const next = PHASES[state.phaseIdx + 1];
-  document.getElementById('confirm-msg').innerHTML =
-    `Pasarás de <b>${PHASES[state.phaseIdx].name}</b> a <b>${next.name} ${next.emoji}</b>.<br><br>Hoy quedará registrado como inicio de la nueva fase.`;
-  openModal('modal-confirm');
-}
-
-function doAdvance() {
-  state.phaseIdx = Math.min(state.phaseIdx + 1, PHASES.length - 1);
-  state.phaseStart = new Date().toISOString();
-  save();
-  closeModal('modal-confirm');
-  renderPhase();
-  showToast(`Fase: ${PHASES[state.phaseIdx].name} ${PHASES[state.phaseIdx].emoji}`);
-}
-
-/* ══ NOTES ══ */
-function saveNote() {
-  const txt = document.getElementById('note-input').value.trim();
-  if (!txt && !state.todayPhoto) { showToast('Escribe algo antes de guardar'); return; }
-  state.notes.unshift({
-    date: new Date().toLocaleDateString('es-ES', { weekday:'short', day:'numeric', month:'short' }),
-    ts: Date.now(), text: txt, photo: state.todayPhoto || null
-  });
-  if (state.notes.length > 30) state.notes = state.notes.slice(0, 30);
-  state.todayPhoto = null;
-  document.getElementById('note-input').value = '';
-  resetPhoto();
-  save();
-  renderNotes();
-  showToast('Nota guardada 📓');
-}
-
-function renderNotes() {
-  const el = document.getElementById('notes-list');
-  if (!state.notes.length) { el.innerHTML = '<div class="empty">Sin notas aún</div>'; return; }
-  el.innerHTML = state.notes.map(n => `
-    <div class="note-item">
-      <div class="note-date">${n.date}</div>
-      ${n.text ? `<div class="note-text">${n.text}</div>` : ''}
-      ${n.photo ? `<img src="${n.photo}" class="photo-thumb" alt="Foto" onclick="openLB(this.src)" />` : ''}
-    </div>
-  `).join('');
-}
-
-/* ══ PHOTO ══ */
-function handlePhoto(e) {
-  const file = e.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = ev => {
-    const img = new Image();
-    img.onload = () => {
-      const canvas = document.createElement('canvas');
-      const MAX = 800;
-      let w = img.width, h = img.height;
-      if (w > MAX) { h = Math.round(h * MAX / w); w = MAX; }
-      canvas.width = w; canvas.height = h;
-      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-      state.todayPhoto = canvas.toDataURL('image/jpeg', 0.75);
-      document.getElementById('photo-area').innerHTML =
-        `<img src="${state.todayPhoto}" class="photo-thumb" alt="Foto" onclick="openLB(this.src)" />`;
-    };
-    img.src = ev.target.result;
-  };
-  reader.readAsDataURL(file);
-}
-
-function resetPhoto() {
-  document.getElementById('photo-area').innerHTML = `
-    <div class="photo-ph" onclick="document.getElementById('photo-input').click()">
-      <span style="font-size:1.7rem;">📸</span><span>Añadir foto del día</span>
-    </div>`;
-  document.getElementById('photo-input').value = '';
-}
-
-function openLB(src) {
-  document.getElementById('lb-img').src = src;
-  document.getElementById('lightbox').classList.add('open');
-}
-
-/* ══ FEEDING ══ */
-function selQty(el) {
-  document.querySelectorAll('.qty-btn').forEach(b => b.classList.remove('sel'));
-  el.classList.add('sel');
-  selectedQty = el.dataset.qty;
-}
-
-function saveFeed() {
-  const tv = document.getElementById('feed-time').value;
-  let ts;
-  if (tv) {
-    const [h, m] = tv.split(':');
-    const d = new Date(); d.setHours(+h, +m, 0, 0);
-    ts = d.getTime();
-  } else { ts = Date.now(); }
-  const note = document.getElementById('feed-note').value.trim();
-  state.feeds.unshift({ ts, qty: selectedQty, note });
-  if (state.feeds.length > 10) state.feeds = state.feeds.slice(0, 10);
-  document.getElementById('feed-note').value = '';
-  const now = new Date();
-  document.getElementById('feed-time').value =
-    now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0');
-  save();
-  renderFeeds();
-  showToast('Toma registrada 🌿');
-}
-
-function fmtDur(ms) {
-  const m = Math.floor(ms / 60000);
-  if (m < 60) return `${m}m`;
-  const h = Math.floor(m / 60), r = m % 60;
-  return r ? `${h}h ${r}m` : `${h}h`;
-}
-
-function renderFeeds() {
-  const card = document.getElementById('timer-card');
-  const bigEl = document.getElementById('timer-big');
-  const subEl = document.getElementById('timer-sub');
-
-  if (!state.feeds.length) {
-    card.className = 'feeding-timer timer-state-neutral';
-    bigEl.textContent = '–'; subEl.textContent = 'Registra la primera toma';
+  // Muda alert
+  const mc=document.getElementById('muda-card');
+  if(ph.molt&&ph.moltDayPct&&elapsed>=Math.floor(est*ph.moltDayPct)){
+    mc.classList.remove('hidden');
+    document.getElementById('muda-title').textContent='⚠️ Señal de muda/capullo';
+    document.getElementById('muda-txt').textContent=ph.molt;
+  } else if(ph.molt&&!ph.moltDayPct){
+    mc.classList.remove('hidden');
+    document.getElementById('muda-title').textContent='ℹ️ Info de fase';
+    document.getElementById('muda-txt').textContent=ph.molt;
   } else {
-    const last = state.feeds[0];
-    const ms = Date.now() - last.ts;
-    const hrs = ms / 3600000;
-    const isCrit = ['l4','l5'].includes(PHASES[state.phaseIdx].id);
-    const limit = isCrit ? 6 : 8;
-    bigEl.textContent = fmtDur(ms);
-    if (hrs < limit * 0.7) {
-      card.className = 'feeding-timer timer-state-ok';
-      subEl.textContent = '✅ Bien alimentados';
-    } else if (hrs < limit) {
-      card.className = 'feeding-timer timer-state-neutral';
-      subEl.textContent = `⚠️ Pronto toca darles comida (límite: ${limit}h)`;
-    } else {
-      card.className = 'feeding-timer timer-state-warn';
-      subEl.textContent = `🚨 ¡Llevan más de ${limit}h sin comer!`;
-    }
+    mc.classList.add('hidden');
+  }
+}
+
+function updTemp(v){S.temperature=parseInt(v);document.getElementById('temp-val').textContent=v+'°C';renderPhase();save()}
+
+/* ═══════════════════════ ALERT CARDS ═══════════════════════ */
+function fmtDur(ms){if(ms<0)return '0m';const m=Math.floor(ms/60000);if(m<60)return m+'m';const h=Math.floor(m/60),r=m%60;return r?`${h}h ${r}m`:`${h}h`}
+
+function renderAlerts(){
+  const ph=PHASES[S.phaseIdx];
+  const now=Date.now();
+
+  // Food
+  const fc=document.getElementById('ac-food');
+  const ft=document.getElementById('ac-food-time');
+  const fs=document.getElementById('ac-food-sub');
+  if(ph.feedH===null){
+    fc.className='alert-card ok';ft.textContent='–';fs.textContent='No come en esta fase';
+  } else if(!S.lastFeed){
+    fc.className='alert-card warn';ft.textContent='Sin registro';fs.textContent='¡Registra la primera toma!';
+  } else {
+    const ms=now-S.lastFeed;const hrs=ms/3600000;const limit=ph.feedH;
+    ft.textContent=fmtDur(ms);
+    if(hrs<limit*.65){fc.className='alert-card ok';fs.textContent=`Siguiente en ~${fmtDur((limit*.65-hrs)*3600000)}`}
+    else if(hrs<limit){fc.className='alert-card warn';fs.textContent=`⚠️ Pronto toca (límite ${limit}h)`}
+    else{fc.className='alert-card crit';fs.textContent=`🚨 ¡Más de ${limit}h sin comer!`}
   }
 
-  const hist = document.getElementById('feed-history');
-  if (!state.feeds.length) { hist.innerHTML = '<div class="empty">Sin tomas aún</div>'; return; }
-  const qe = { pequeño:'🤏', medio:'✋', grande:'🖐' };
-  hist.innerHTML = state.feeds.map(f => {
-    const d = new Date(f.ts);
-    const hhmm = d.getHours().toString().padStart(2,'0') + ':' + d.getMinutes().toString().padStart(2,'0');
-    return `
-      <div class="feed-item">
-        <div class="feed-hhmm">${hhmm}</div>
-        <div class="feed-detail">
-          <div class="feed-qty">${qe[f.qty]||'🌿'} Puñado ${f.qty}</div>
-          ${f.note ? `<div class="feed-note-txt">${f.note}</div>` : ''}
-        </div>
-        <div class="feed-ago">${fmtDur(Date.now() - f.ts)}</div>
-      </div>`;
+  // Paper
+  const pc=document.getElementById('ac-paper');
+  const pt=document.getElementById('ac-paper-time');
+  const ps=document.getElementById('ac-paper-sub');
+  if(ph.paperH===null){
+    pc.className='alert-card ok';pt.textContent='–';ps.textContent='No aplica';
+  } else if(!S.lastPaper){
+    pc.className='alert-card warn';pt.textContent='Sin registro';ps.textContent='¡Registra el primer cambio!';
+  } else {
+    const ms=now-S.lastPaper;const hrs=ms/3600000;const limit=ph.paperH;
+    pt.textContent=fmtDur(ms);
+    if(hrs<limit*.65){pc.className='alert-card ok';ps.textContent=`Próximo en ~${fmtDur((limit*.65-hrs)*3600000)}`}
+    else if(hrs<limit){pc.className='alert-card warn';ps.textContent=`⚠️ Pronto toca (cada ${limit}h)`}
+    else{pc.className='alert-card crit';ps.textContent=`🚨 ¡Cambiar el papel ya!`}
+  }
+}
+
+/* ═══════════════════════ QUICK ACTIONS ═══════════════════════ */
+function quickFeed(){if(PHASES[S.phaseIdx].feedH===null){showToast('No come en esta fase');return}selQtyF='medio';document.querySelectorAll('#qf-qty .qb').forEach(b=>b.classList.toggle('sel',b.dataset.q==='medio'));openM('m-qfeed')}
+function selQF(el){document.querySelectorAll('#qf-qty .qb').forEach(b=>b.classList.remove('sel'));el.classList.add('sel');selQtyF=el.dataset.q}
+function doQuickFeed(){S.feeds.unshift({ts:Date.now(),qty:selQtyF,note:''});if(S.feeds.length>20)S.feeds=S.feeds.slice(0,20);S.lastFeed=Date.now();save();closeM('m-qfeed');renderAlerts();renderHistory();showToast('Toma registrada 🌿');schedNotif()}
+function quickPaper(){if(PHASES[S.phaseIdx].paperH===null){showToast('No aplica en esta fase');return}S.papers.unshift({ts:Date.now(),note:''});S.lastPaper=Date.now();save();renderAlerts();renderHistory();showToast('Cambio de papel registrado 🗂️');schedNotif()}
+
+/* ═══════════════════════ FEED / PAPER FORM ═══════════════════════ */
+function selQ(el){document.querySelectorAll('#page-reg .qty-row .qb').forEach(b=>b.classList.remove('sel'));el.classList.add('sel');selQty=el.dataset.q}
+
+function saveFeed(){
+  const tv=document.getElementById('feed-time').value;
+  let ts;
+  if(tv){const[h,m]=tv.split(':');const d=new Date();d.setHours(+h,+m,0,0);ts=d.getTime()}else{ts=Date.now()}
+  const note=document.getElementById('feed-note').value.trim();
+  S.feeds.unshift({ts,qty:selQty,note});if(S.feeds.length>20)S.feeds=S.feeds.slice(0,20);
+  S.lastFeed=ts;
+  document.getElementById('feed-note').value='';
+  const now=new Date();document.getElementById('feed-time').value=now.getHours().toString().padStart(2,'0')+':'+now.getMinutes().toString().padStart(2,'0');
+  save();renderAlerts();renderHistory();showToast('Toma registrada 🌿');schedNotif();
+}
+
+function savePaper(){
+  const note=document.getElementById('paper-note').value.trim();
+  S.papers.unshift({ts:Date.now(),note});if(S.papers.length>20)S.papers=S.papers.slice(0,20);
+  S.lastPaper=Date.now();
+  document.getElementById('paper-note').value='';
+  save();renderAlerts();renderHistory();showToast('Papel cambiado 🗂️');schedNotif();
+}
+
+function renderHistory(){
+  const el=document.getElementById('reg-history');
+  const combined=[
+    ...S.feeds.map(f=>({...f,type:'feed'})),
+    ...S.papers.map(p=>({...p,type:'paper'}))
+  ].sort((a,b)=>b.ts-a.ts).slice(0,12);
+  if(!combined.length){el.innerHTML='<div class="empty">Sin registros aún</div>';return}
+  const qe={pequeño:'🤏',medio:'✋',grande:'🖐'};
+  el.innerHTML=combined.map(r=>{
+    const d=new Date(r.ts);
+    const hhmm=d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');
+    const ago=fmtDur(Date.now()-r.ts);
+    if(r.type==='feed')return`<div class="log-item"><div class="log-time">${hhmm}</div><div class="log-body"><div class="log-tag">${qe[r.qty]||'🌿'} Comida – puñado ${r.qty}</div>${r.note?`<div class="log-note">${r.note}</div>`:''}</div><div class="log-ago">${ago}</div></div>`;
+    return`<div class="log-item"><div class="log-time">${hhmm}</div><div class="log-body"><div class="log-tag" style="color:var(--g2)">🗂️ Cambio de papel</div>${r.note?`<div class="log-note">${r.note}</div>`:''}</div><div class="log-ago">${ago}</div></div>`;
   }).join('');
 }
 
-/* ══ COUNT ══ */
-function openCountModal() {
-  tmpCount = state.wormCount;
-  document.getElementById('step-num').textContent = tmpCount;
-  openModal('modal-count');
+/* ═══════════════════════ NOTES ═══════════════════════ */
+function saveNote(){
+  const txt=document.getElementById('note-inp').value.trim();
+  if(!txt&&!S.todayPhoto){showToast('Escribe algo antes de guardar');return}
+  S.notes.unshift({date:new Date().toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'}),ts:Date.now(),text:txt,photo:S.todayPhoto||null});
+  if(S.notes.length>40)S.notes=S.notes.slice(0,40);
+  S.todayPhoto=null;document.getElementById('note-inp').value='';resetPhoto();save();renderNotes();showToast('Nota guardada 📓');
 }
-function chCount(d) {
-  tmpCount = Math.max(0, tmpCount + d);
-  document.getElementById('step-num').textContent = tmpCount;
+function renderNotes(){
+  const el=document.getElementById('notes-list');
+  if(!S.notes.length){el.innerHTML='<div class="empty">Sin notas aún</div>';return}
+  el.innerHTML=S.notes.map(n=>`<div class="note-item"><div class="note-date">${n.date}</div>${n.text?`<div class="note-txt">${n.text}</div>`:''} ${n.photo?`<img src="${n.photo}" class="photo-thumb" onclick="openLB(this.src)" alt="Foto"/>`:''}</div>`).join('');
 }
-function saveCount() {
-  state.wormCount = tmpCount;
-  document.getElementById('worm-count-display').textContent = tmpCount;
-  save(); closeModal('modal-count');
-  showToast(`${tmpCount} gusanos vivos 🐛`);
+function handlePhoto(e){
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');const MAX=800;let w=img.width,h=img.height;if(w>MAX){h=Math.round(h*MAX/w);w=MAX}c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);S.todayPhoto=c.toDataURL('image/jpeg',.75);document.getElementById('photo-area').innerHTML=`<img src="${S.todayPhoto}" class="photo-thumb" onclick="openLB(this.src)" alt="Foto"/>`;};img.src=ev.target.result};reader.readAsDataURL(file);
+}
+function resetPhoto(){document.getElementById('photo-area').innerHTML=`<div class="photo-ph" onclick="document.getElementById('photo-inp').click()"><span style="font-size:1.6rem">📸</span><span>Añadir foto del día</span></div>`;document.getElementById('photo-inp').value='';}
+function openLB(src){document.getElementById('lb-img').src=src;document.getElementById('lightbox').classList.add('open')}
+
+/* ═══════════════════════ PHASE ADVANCE ═══════════════════════ */
+function confirmAdvance(){
+  if(S.phaseIdx>=PHASES.length-1){showToast('¡Ya están en la última fase! 🦋');return}
+  const next=PHASES[S.phaseIdx+1];
+  document.getElementById('confirm-txt').innerHTML=`Pasarás de <b>${PHASES[S.phaseIdx].name}</b> a <b>${next.name} ${next.emoji}</b>.<br><br>Hoy quedará como inicio de la nueva fase.`;
+  openM('m-confirm');
+}
+function doAdvance(){
+  S.phaseIdx=Math.min(S.phaseIdx+1,PHASES.length-1);
+  S.phaseStart=new Date().toISOString();
+  S.lastFeed=null;S.lastPaper=null;
+  save();closeM('m-confirm');renderPhase();renderAlerts();
+  showToast(`Nueva fase: ${PHASES[S.phaseIdx].name} ${PHASES[S.phaseIdx].emoji}`);
+  schedNotif();
 }
 
-/* ══ GUIDE ══ */
-function openGuide() {
-  document.getElementById('guide-content').innerHTML = PHASES.map((p, i) => `
-    <div class="guide-ph">
-      <div class="guide-ph-head">
-        <div class="guide-em">${p.emoji}</div>
-        <div class="guide-nm">${p.name}</div>
-        <div class="guide-tag ${i === state.phaseIdx ? 'current' : ''}">
-          ${i === state.phaseIdx ? '← Actual' : (p.days[0] ? `${p.days[0]}–${p.days[1]}d` : '')}
-        </div>
-      </div>
-      <div class="guide-grid">
-        <div class="guide-cell">
-          <div class="guide-cell-lbl">Duración</div>
-          <div class="guide-cell-val">${p.days[0] ? `${p.days[0]}–${p.days[1]} días` : '–'}</div>
-        </div>
-        <div class="guide-cell">
-          <div class="guide-cell-lbl">Temperatura</div>
-          <div class="guide-cell-val">${p.ideal}</div>
-        </div>
-        ${p.feedFreq ? `<div class="guide-cell" style="grid-column:1/-1">
-          <div class="guide-cell-lbl">Alimentación</div>
-          <div class="guide-cell-val">${p.feedFreq}</div>
-        </div>` : ''}
-      </div>
-      <div class="guide-desc">${p.desc}${p.molt ? '<br><br>🔔 <b>Muda:</b> ' + p.molt : ''}</div>
-    </div>
-  `).join('');
-  openModal('modal-guide');
+/* ═══════════════════════ COUNT ═══════════════════════ */
+function openCountModal(){tmpCount=S.wormCount;document.getElementById('snum').textContent=tmpCount;openM('m-count')}
+function chC(d){tmpCount=Math.max(0,tmpCount+d);document.getElementById('snum').textContent=tmpCount}
+function saveCount(){S.wormCount=tmpCount;document.getElementById('worm-n').textContent=tmpCount;save();closeM('m-count');showToast(`${tmpCount} gusanos vivos 🐛`)}
+
+/* ═══════════════════════ GUIDE ═══════════════════════ */
+function openGuide(){
+  document.getElementById('guide-content').innerHTML=ALL_PHASES.map((p,i)=>{
+    const isCur=p.id===PHASES[S.phaseIdx].id;
+    return`<div class="gph"><div class="gph-head"><div class="gem">${p.emoji}</div><div class="gnm">${p.name}</div><div class="gtag ${isCur?'cur':''}">${isCur?'← Actual':(p.days[0]?`${p.days[0]}–${p.days[1]}d`:'')}</div></div><div class="ggrid"><div class="gcell"><div class="gclbl">Duración</div><div class="gcval">${p.days[0]?`${p.days[0]}–${p.days[1]} días`:'–'}</div></div><div class="gcell"><div class="gclbl">Temperatura</div><div class="gcval">${p.ideal}</div></div>${p.feedFreq?`<div class="gcell" style="grid-column:1/-1"><div class="gclbl">Alimentación</div><div class="gcval">${p.feedFreq}</div></div>`:''}</div><div class="gdesc">${p.desc}${p.molt?'<br><br>🔔 <b>Señal:</b> '+p.molt:''}</div></div>`;
+  }).join('');
+  openM('m-guide');
 }
 
-/* ══ NAV ══ */
-function showPage(id) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('page-' + id).classList.add('active');
-  document.getElementById('nav-' + id).classList.add('active');
+/* ═══════════════════════ NOTIFICATIONS ═══════════════════════ */
+function checkNotifState(){
+  if(!('Notification' in window))return;
+  const banner=document.getElementById('notif-banner');
+  const pill=document.getElementById('notif-pill');
+  if(Notification.permission==='granted'){
+    S.notifGranted=true;banner.classList.add('hidden');pill.style.display='none';
+  } else if(Notification.permission==='denied'){
+    banner.classList.add('hidden');pill.style.display='none';
+  } else {
+    banner.classList.remove('hidden');pill.style.display='flex';
+  }
 }
 
-/* ══ MODALS ══ */
-function openModal(id) {
-  const m = document.getElementById(id);
-  m.classList.add('open');
-  const close = e => { if (e.target === m) { closeModal(id); m.removeEventListener('click', close); } };
-  m.addEventListener('click', close);
-}
-function closeModal(id) { document.getElementById(id).classList.remove('open'); }
-
-/* ══ TOAST ══ */
-let toastTimer;
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+async function requestNotif(){
+  if(!('Notification' in window)){showToast('Tu navegador no soporta notificaciones');return}
+  const perm=await Notification.requestPermission();
+  if(perm==='granted'){S.notifGranted=true;save();checkNotifState();showToast('¡Alertas activadas! 🔔');schedNotif()}
+  else{showToast('Permiso denegado. Actívalo en Ajustes > Safari');checkNotifState()}
 }
 
-/* ══ INIT ══ */
-function init() {
+let notifTimers=[];
+function schedNotif(){
+  notifTimers.forEach(clearTimeout);notifTimers=[];
+  if(!S.notifGranted||Notification.permission!=='granted')return;
+  const ph=PHASES[S.phaseIdx];
+  if(ph.feedH&&S.lastFeed){
+    const ms=S.lastFeed+(ph.feedH*3600000)-Date.now();
+    if(ms>0&&ms<24*3600000)notifTimers.push(setTimeout(()=>new Notification('🌿 Gusanos de Seda',{body:`¡Hora de dar hojas de morera! (${ph.feedH}h desde la última toma)`,icon:'./icon.png',tag:'feed'}),ms));
+  }
+  if(ph.paperH&&S.lastPaper){
+    const ms=S.lastPaper+(ph.paperH*3600000)-Date.now();
+    if(ms>0&&ms<48*3600000)notifTimers.push(setTimeout(()=>new Notification('🗂️ Gusanos de Seda',{body:`Toca cambiar el papel sucio (${ph.paperH}h)`,icon:'./icon.png',tag:'paper'}),ms));
+  }
+}
+
+/* ═══════════════════════ NAV ═══════════════════════ */
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('page-'+id).classList.add('on');
+  document.getElementById('nb-'+id).classList.add('on');
+}
+
+/* ═══════════════════════ MODAL ═══════════════════════ */
+function openM(id){
+  const m=document.getElementById(id);m.classList.add('open');
+  const close=e=>{if(e.target===m){closeM(id);m.removeEventListener('click',close)}};
+  m.addEventListener('click',close);
+}
+function closeM(id){document.getElementById(id).classList.remove('open')}
+
+/* ═══════════════════════ TOAST ═══════════════════════ */
+let tt;
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2600)}
+
+/* ═══════════════════════ CHECKLIST ═══════════════════════ */
+const CHECKLIST = [
+  {
+    group:'food', items:[
+      {id:'c1', name:'Localizar la morera', why:'Necesitas saber exactamente dónde está y tener acceso antes del primer día. En L5 hacen falta hojas cada 4–6 horas.', urgent:true},
+      {id:'c2', name:'Tener hojas frescas el día de llegada', why:'Los gusanos llegarán con hambre. La primera toma debe ser inmediata.', urgent:true},
+      {id:'c3', name:'Saber cómo conservar las hojas', why:'Guárdalas en una bolsa de plástico en la nevera. Aguantan 2–3 días así.', urgent:false},
+    ]
+  },
+  {
+    group:'habitat', items:[
+      {id:'c4', name:'Preparar la caja o recipiente', why:'Caja de cartón o madera con tapa con agujeros. Tamaño mínimo 40×30 cm para una bandada de L5.', urgent:true},
+      {id:'c5', name:'Poner papel en el fondo', why:'Papel de periódico o papel de cocina. Facilita el cambio diario sin molestar a los gusanos.', urgent:true},
+      {id:'c6', name:'Elegir el lugar en casa', why:'Temperatura estable 24–27°C, sin sol directo, sin corrientes de aire, alejado de olores fuertes (productos de limpieza, cocina).', urgent:false},
+      {id:'c7', name:'Preparar papel extra para cambios', why:'Necesitarás cambiarlo cada 24h como mínimo. Ten varios periódicos a mano.', urgent:false},
+    ]
+  },
+  {
+    group:'capullo', items:[
+      {id:'c8', name:'Preparar ramas o rollos de cartón', why:'Cuando el gusano está listo para hacer el capullo busca subir. Sin soporte, lo hace en el suelo entre las heces y sale deforme.', urgent:true},
+      {id:'c9', name:'Tener un lugar tranquilo para los capullos', why:'Una vez hecho el capullo no se debe mover ni abrir durante 2–3 semanas. Busca un lugar donde nadie lo toque por accidente.', urgent:false},
+    ]
+  },
+  {
+    group:'familia', items:[
+      {id:'c10', name:'Explicar a las niñas las fases del ciclo', why:'Que sepan qué esperar: gusano → capullo → mariposa. La guía de la app lo explica todo.', urgent:false},
+      {id:'c11', name:'Repartir responsabilidades', why:'¿Quién da la comida? ¿Quién cambia el papel? ¿Quién registra en la app? En L5 no puede quedar sin hacer.', urgent:false},
+      {id:'c12', name:'Activar las notificaciones en la app', why:'Una vez instalada en el iPhone, entra por el icono y activa las alertas. Os avisará de comida y papel automáticamente.', urgent:true},
+    ]
+  }
+];
+
+function renderChecklist(){
+  const checked = S.checklist || {};
+  const total = CHECKLIST.reduce((acc,g)=>acc+g.items.length,0);
+  const done = Object.values(checked).filter(Boolean).length;
+  const pct = Math.round(done/total*100);
+
+  document.getElementById('check-bar').style.width = pct+'%';
+  document.getElementById('check-pct').textContent = pct+'%';
+  document.getElementById('check-done-badge').classList.toggle('hidden', done < total);
+
+  CHECKLIST.forEach(group=>{
+    const el = document.getElementById('check-group-'+group.group);
+    el.innerHTML = group.items.map(item=>{
+      const isDone = !!checked[item.id];
+      return `
+        <div class="check-item ${isDone?'done':''}" onclick="toggleCheck('${item.id}')">
+          <div class="check-box"><span class="check-box-tick">✓</span></div>
+          <div class="check-text">
+            <div class="check-name">${item.name}</div>
+            <div class="check-why">${item.why}</div>
+            ${item.urgent && !isDone ? '<span class="check-urgent">⚠ Imprescindible</span>' : ''}
+          </div>
+        </div>`;
+    }).join('');
+  });
+
+  // Show badge on nav if not complete
+  const navBtn = document.getElementById('nb-check');
+  const remaining = total - done;
+  navBtn.querySelector('.ni').textContent = done === total ? '✅' : `✅`;
+}
+
+function toggleCheck(id){
+  if(!S.checklist) S.checklist = {};
+  S.checklist[id] = !S.checklist[id];
+  save();
+  renderChecklist();
+}
+
+function resetChecklist(){
+  S.checklist = {};
+  save();
+  renderChecklist();
+  showToast('Checklist reiniciada');
+}
+
+
+function init(){
   load();
-  document.getElementById('header-date').textContent = (() => {
-    const s = new Date().toLocaleDateString('es-ES', { weekday:'long', day:'numeric', month:'long' });
-    return s.charAt(0).toUpperCase() + s.slice(1);
-  })();
-  renderPhase();
-  renderNotes();
-  renderFeeds();
-  const now = new Date();
-  document.getElementById('feed-time').value =
-    now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0');
-  setInterval(renderFeeds, 60000);
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  document.getElementById('hdr-date').textContent=(()=>{const s=new Date().toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});return s.charAt(0).toUpperCase()+s.slice(1)})();
+  renderPhase();renderAlerts();renderHistory();renderNotes();
+  const now=new Date();
+  document.getElementById('feed-time').value=now.getHours().toString().padStart(2,'0')+':'+now.getMinutes().toString().padStart(2,'0');
+  checkNotifState();
+  renderChecklist();
+  setInterval(()=>{renderAlerts()},60000);
+  schedNotif();
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
-
 init();
 </script>
 </body>
